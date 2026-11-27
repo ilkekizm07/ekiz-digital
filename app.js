@@ -35,7 +35,8 @@
   }
 
   function applyConfig() {
-    document.getElementById("navLogo").textContent = cfg.brandMark;
+    const logoEl = document.getElementById("navLogo");
+    if (logoEl) logoEl.textContent = cfg.brandMark;
     document.getElementById("navBrand").textContent = cfg.brandName;
     document.getElementById("footerBrand").textContent = cfg.brandName;
 
