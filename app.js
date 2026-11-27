@@ -5,6 +5,7 @@
   const state = {
     sectorId: window.SECTORS[0].id,
     activeSectorTab: window.SECTOR_SOLUTIONS[0].id,
+    portfolioFilter: "all",
     packageId: "pro",
     addonIds: new Set()
   };
@@ -208,26 +209,55 @@
   }
 
   function renderPortfolio() {
-    document.getElementById("portfolioGrid").innerHTML = window.PORTFOLIO.map((item) => `
-      <article class="portfolio-card">
-        <div class="portfolio-media">
-          <img src="${item.image}" alt="${item.title}" loading="lazy" />
-          <span class="p-badge ${item.type}">${item.badge}</span>
-        </div>
-        <div class="portfolio-body">
-          <div class="portfolio-sector">${item.sector}</div>
-          <h3>${item.title}</h3>
-          <p>${item.description}</p>
-          <div class="tag-row">
-            ${item.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+    const items = window.PORTFOLIO.filter(
+      (item) => state.portfolioFilter === "all" || item.filter === state.portfolioFilter
+    );
+
+    document.querySelectorAll("#portfolioFilters .pf-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.pf === state.portfolioFilter);
+    });
+
+    document.getElementById("portfolioGrid").innerHTML = items.map((item) => {
+      const mediaHtml = item.mockup
+        ? `
+          <div class="ui-mockup ${item.mockup.theme}">
+            <div class="mock-chrome">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span class="mock-url">🔒 ${item.mockup.url}</span>
+            </div>
+            <div class="mock-body">
+              <div class="mock-eyebrow">${item.mockup.eyebrow}</div>
+              <div class="mock-headline">${item.mockup.headline}</div>
+              <div class="mock-pills">
+                ${item.mockup.pills.map((pl) => `<span>${pl}</span>`).join("")}
+              </div>
+            </div>
+            <span class="mock-cta-bar">${item.mockup.cta}</span>
           </div>
-          ${item.type === "live"
-            ? `<a href="${item.liveUrl}" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;">Canlı Siteyi Aç &amp; Test Et ↗</a>`
-            : `<button type="button" class="btn btn-outline" data-preset-card="${item.id}" style="width:100%;">Bu Tarzda Site Tasarla →</button>`
-          }
-        </div>
-      </article>
-    `).join("");
+        `
+        : `<img src="${item.image}" alt="${item.title}" loading="lazy" />`;
+
+      return `
+        <article class="portfolio-card">
+          <div class="portfolio-media">
+            ${mediaHtml}
+            <span class="p-badge ${item.type}">${item.badge}</span>
+          </div>
+          <div class="portfolio-body">
+            <div class="portfolio-sector">${item.sector}</div>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+            <div class="tag-row">
+              ${item.tags.map((t) => `<span class="tag">${t}</span>`).join("")}
+            </div>
+            ${item.type === "live"
+              ? `<a href="${item.liveUrl}" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;">Canlı Siteyi Aç &amp; Test Et ↗</a>`
+              : `<button type="button" class="btn btn-outline" data-preset-card="${item.id}" style="width:100%;">Bu Tarzda Site Tasarla →</button>`
+            }
+          </div>
+        </article>
+      `;
+    }).join("");
   }
 
   function renderFaqs() {
@@ -500,6 +530,13 @@
 
       if (target.closest("[data-close-modal]") || target.closest("[data-close-drawer]")) {
         closeAll();
+        return;
+      }
+
+      const pfBtn = target.closest("[data-pf]");
+      if (pfBtn) {
+        state.portfolioFilter = pfBtn.dataset.pf;
+        renderPortfolio();
         return;
       }
 
