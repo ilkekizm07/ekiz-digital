@@ -287,7 +287,14 @@
         },
         body: JSON.stringify(payload)
       });
-      return { ok: res.ok };
+      if (!res.ok) return { ok: false };
+      try {
+        const data = await res.json();
+        if (data && (data.success === false || data.success === "false")) {
+          return { ok: false };
+        }
+      } catch {}
+      return { ok: true };
     } catch {
       return { ok: false };
     }
