@@ -192,6 +192,19 @@
     const pct = Math.round(cfg.depositRatio * 100);
     document.getElementById("wizardDepositBox").innerHTML =
       `Güvenli 2 aşamalı ödeme: <strong>%${pct} (${formatTRY(deposit)})</strong> başlangıçta, kalan <strong>${formatTRY(oneTimeTotal - deposit)}</strong> bitmiş siteyi onaylayıp alan adınıza geçerken!`;
+
+    // Opsiyonel Shopier kredi kartı linki tanımlıysa butonu göster
+    const shopierBtn = document.getElementById("shopierPayBtn");
+    const shopierUrl = cfg.shopierLinks && cfg.shopierLinks[pkg.id];
+    if (shopierBtn) {
+      if (shopierUrl) {
+        shopierBtn.style.display = "inline-flex";
+        shopierBtn.href = shopierUrl;
+        shopierBtn.textContent = `💳 Kredi Kartıyla %${pct} Başlangıç Öde (${formatTRY(deposit)})`;
+      } else {
+        shopierBtn.style.display = "none";
+      }
+    }
   }
 
   function renderPortfolio() {
@@ -251,7 +264,58 @@
     overlay.classList.remove("open");
   }
 
-  function handleStartOrder(isFreeDraft = false) {
+  async function sendDirectToBackend(payload) {
+    if (!cfg.formEndpoint) return { ok: false };
+    try {
+      const res = await fetch(cfg.formEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+      return { ok: res.ok };
+    } catch {
+      return { ok: false };
+    }
+  }
+
+  function showOrderResultModal({ mode, refNo, summaryText, directDelivered }) {
+    const eyebrow = document.getElementById("orderModalEyebrow");
+    const title = document.getElementById("orderModalTitle");
+    const sub = document.getElementById("orderModalSubtitle");
+    const banner = document.getElementById("orderStatusBanner");
+
+    if (mode === "direct") {
+      if (directDelivered) {
+        eyebrow.textContent = "Siparişiniz Kaydedildi ✓";
+        title.textContent = `Teşekkürler! (${refNo})`;
+        sub.textContent = `Talebiniz doğrudan ${cfg.brandName} sistemine iletildi. En kısa sürede ${cfg.phoneDisplay} numaramızdan size dönüş yapacağız.`;
+        banner.style.display = "block";
+        banner.innerHTML = `<strong>✅ Siteden siparişiniz başarıyla alındı!</strong> İsterseniz süreci daha da hızlandırmak için aşağıdan WhatsApp'tan da yazabilirsiniz.`;
+      } else {
+        eyebrow.textContent = "Sipariş Özeti Hazır";
+        title.textContent = `Siparişinizi Tamamlayın (${refNo})`;
+        sub.textContent = "Anlık bağlantı yoğunluğu nedeniyle siparişinizi tek tıkla WhatsApp üzerinden iletebilir veya kopyalayabilirsiniz.";
+        banner.style.display = "none";
+      }
+    } else {
+      eyebrow.textContent = "WhatsApp Sipariş Özeti";
+      title.textContent = `Proje Özetiniz (${refNo})`;
+      sub.textContent = `Aşağıdaki özet doğrudan ${cfg.brandName} WhatsApp hattına aktarılır. Dilerseniz metni kopyalayıp Instagram DM'den de gönderebilirsiniz.`;
+      banner.style.display = "none";
+    }
+
+    document.getElementById("orderReceiptText").textContent = summaryText;
+    document.getElementById("orderWaLink").href = waLink(summaryText);
+    openModal("orderModal");
+  }
+
+  async function handleOrder(mode = "whatsapp") {
+    const isFreeDraft = mode === "draft";
+    const isDirect = mode === "direct";
+
     const biz = document.getElementById("wBizName").value.trim();
     const name = document.getElementById("wName").value.trim();
     const phone = document.getElementById("wPhone").value.trim();
@@ -292,9 +356,49 @@
       `_(%${pct} Başlangıç: ${formatTRY(deposit)} • Kalanı site onayında • Teslim: ${pkg.delivery})_`
     ].filter((l) => l !== null).join("\n");
 
-    document.getElementById("orderReceiptText").textContent = lines;
-    document.getElementById("orderWaLink").href = waLink(lines);
-    openModal("orderModal");
+    if (isDirect) {
+      const btn = document.getElementById("directOrderBtn");
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Siparişiniz Kaydediliyor...";
+
+      const result = await sendDirectToBackend({
+        _subject: `[${refNo}] Yeni Web Sitesi Siparişi — ${biz}`,
+        _template: "table",
+        _captcha: "false",
+        "Takip No": refNo,
+        "İşletme Adı": biz,
+        "Öneri Alan Adı": slugifyDomain(biz),
+        "Ad Soyad": name,
+        "Telefon": phone,
+        "Instagram": insta || "Belirtilmedi",
+        "Sektör": sector.label,
+        "Paket": `${pkg.name} (${formatTRY(pkg.price)})`,
+        "Ekstralar": oneTimeAddons.length ? oneTimeAddons.map((a) => `${a.name} (+${formatTRY(a.price)})`).join(", ") : "Yok",
+        "Aylık Destek": monthlyTotal > 0 ? `${formatTRY(monthlyTotal)} / ay` : "Yok",
+        "Toplam Kurulum": formatTRY(oneTimeTotal),
+        "Başlangıç (%50)": formatTRY(deposit),
+        "Özel Not": note || "-"
+      });
+
+      btn.disabled = false;
+      btn.textContent = oldText;
+
+      showOrderResultModal({
+        mode: "direct",
+        refNo,
+        summaryText: lines,
+        directDelivered: result.ok
+      });
+      return;
+    }
+
+    showOrderResultModal({
+      mode: "whatsapp",
+      refNo,
+      summaryText: lines,
+      directDelivered: false
+    });
   }
 
   function bindEvents() {
@@ -309,33 +413,77 @@
     document.getElementById("openMobileMenuBtn").addEventListener("click", openDrawer);
     document.getElementById("closeMobileMenuBtn").addEventListener("click", closeAll);
 
-    document.getElementById("startOrderBtn").addEventListener("click", () => handleStartOrder(false));
-    document.getElementById("requestFreeDraftFromWizardBtn").addEventListener("click", () => handleStartOrder(true));
+    document.getElementById("directOrderBtn").addEventListener("click", () => handleOrder("direct"));
+    document.getElementById("startOrderBtn").addEventListener("click", () => handleOrder("whatsapp"));
+    document.getElementById("requestFreeDraftFromWizardBtn").addEventListener("click", () => handleOrder("draft"));
 
     document.getElementById("wBizName").addEventListener("input", (e) => {
       document.getElementById("liveDomainPreview").textContent = slugifyDomain(e.target.value);
     });
 
-    document.getElementById("demoForm").addEventListener("submit", (e) => {
-      e.preventDefault();
+    function buildDemoPayload() {
       const biz = document.getElementById("dBiz").value.trim();
+      const phone = document.getElementById("dPhone").value.trim();
       const sector = document.getElementById("dSector").value;
       const insta = document.getElementById("dInsta").value.trim() || "Belirtilmedi";
-
+      const refNo = "TS-" + Math.floor(10000 + Math.random() * 90000);
       const msg = [
         `✨ *24 SAATTE ÜCRETSİZ TASLAK TALEBİ — ${cfg.brandName.toLocaleUpperCase("tr-TR")}*`,
+        `Talep No: *${refNo}*`,
         `• İşletme Adı: ${biz}`,
+        `• Telefon: ${phone}`,
         `• Öneri Alan Adı: ${slugifyDomain(biz)}`,
         `• Sektör: ${sector}`,
         `• Instagram / Not: ${insta}`,
         ``,
         `Merhaba, işletmem için ücretsiz önizleme taslağı hazırlayabilir misiniz?`
       ].join("\n");
+      return { biz, phone, sector, insta, refNo, msg };
+    }
 
-      document.getElementById("orderReceiptText").textContent = msg;
-      document.getElementById("orderWaLink").href = waLink(msg);
+    document.getElementById("demoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const { biz, phone, sector, insta, refNo, msg } = buildDemoPayload();
+      const btn = document.getElementById("demoDirectSubmitBtn");
+      const oldText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Talebiniz Gönderiliyor...";
+
+      const result = await sendDirectToBackend({
+        _subject: `[${refNo}] Ücretsiz Taslak Talebi — ${biz}`,
+        _template: "table",
+        _captcha: "false",
+        "Talep No": refNo,
+        "İşletme Adı": biz,
+        "Telefon": phone,
+        "Öneri Alan Adı": slugifyDomain(biz),
+        "Sektör": sector,
+        "Instagram / Not": insta
+      });
+
+      btn.disabled = false;
+      btn.textContent = oldText;
       e.target.reset();
-      openModal("orderModal");
+
+      showOrderResultModal({
+        mode: "direct",
+        refNo,
+        summaryText: msg,
+        directDelivered: result.ok
+      });
+    });
+
+    document.getElementById("demoWaBtn").addEventListener("click", () => {
+      const form = document.getElementById("demoForm");
+      if (!form.reportValidity()) return;
+      const { refNo, msg } = buildDemoPayload();
+      form.reset();
+      showOrderResultModal({
+        mode: "whatsapp",
+        refNo,
+        summaryText: msg,
+        directDelivered: false
+      });
     });
 
     document.getElementById("copyOrderBtn").addEventListener("click", async () => {

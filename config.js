@@ -12,9 +12,16 @@ window.AGENCY_CONFIG = {
   instagramHandle: "@ilkekizm07",
   instagramUrl: "https://instagram.com/ilkekizm07",
   email: "ioa05832@gmail.com",
+  formEndpoint: "https://formsubmit.co/ajax/ioa05832@gmail.com",
   location: "Antalya & Tüm Türkiye (Online Hizmet)",
   depositRatio: 0.50,
-  includedRevisions: 2
+  includedRevisions: 2,
+  // İsteğe bağlı: Shopier kredi kartı ödeme linkleri eklediğinizde kartla ödeme butonu otomatik aktif olur
+  shopierLinks: {
+    vitrin: "",
+    pro: "",
+    vip: ""
+  }
 };
 
 window.PACKAGES = [
