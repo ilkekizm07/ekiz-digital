@@ -5,6 +5,7 @@ window.AGENCY_CONFIG = {
   brandName: "Ekiz Digital",
   brandMark: "ED",
   tagline: "Web Tasarım & Dijital Vitrin Stüdyosu",
+  siteUrl: "https://ilkekizm07.github.io/ekiz-digital/",
   phoneDisplay: "0539 649 84 38",
   phoneHref: "+905396498438",
   whatsappNumber: "905396498438",
@@ -12,7 +13,8 @@ window.AGENCY_CONFIG = {
   instagramUrl: "https://instagram.com/ilkekizm07",
   email: "ioa05832@gmail.com",
   location: "Antalya & Tüm Türkiye (Online Hizmet)",
-  depositRatio: 0.30
+  depositRatio: 0.50,
+  includedRevisions: 2
 };
 
 window.PACKAGES = [
@@ -32,7 +34,7 @@ window.PACKAGES = [
       "Tek tıkla WhatsApp, Arama ve Instagram yönlendirmesi",
       "Google Haritalar konum & yol tarifi entegrasyonu",
       "Ücretsiz SSL güvenlik sertifikası & hızlı yayın",
-      "Aylık gizli sunucu / hosting kirası YOK"
+      "2 tur ücretsiz revize • Aylık sunucu kirası YOK"
     ]
   },
   {
@@ -84,6 +86,57 @@ window.SECTORS = [
   { id: "oto", label: "Oto Servis, Yıkama & Galeri", icon: "🚘" },
   { id: "ofis", label: "Avukat, Emlak & Danışmanlık", icon: "🏛️" },
   { id: "diger", label: "Diğer / Kişisel Marka", icon: "🚀" }
+];
+
+window.SECTOR_SOLUTIONS = [
+  {
+    id: "cicekci",
+    tab: "🌹 Çiçekçi & Butik",
+    title: "Aracı Komisyonu Olmadan Direkt WhatsApp Sipariş",
+    desc: "Müşteri buketini, boyutunu, çikolatasını ve kart notunu sitenizden seçer; eksiksiz sipariş fişi %0 komisyonla WhatsApp'ınıza düşer.",
+    points: ["Fiyatlı & kategorili fotoğraf vitrini", "İlçe bazlı teslimat ücreti hesaplama", "Özel buket / ürün özelleştirme ekranı", "Gönderim öncesi WhatsApp onay akışı"],
+    recommendedPkg: "pro"
+  },
+  {
+    id: "restoran",
+    tab: "☕ Restoran & Kafe",
+    title: "Işık Hızında QR Menü & Masa Rezervasyonu",
+    desc: "PDF indirten yavaş menüler yerine tek taramada açılan fotoğraflı dijital menü, çok dilli turist desteği ve WhatsApp rezervasyon.",
+    points: ["Masa QR kodu hazır teslim", "Türkçe + İngilizce / Rusça / Almanca menü", "Tek tıkla Google yorum artırma linki", "Günlük kampanya & şefin önerisi alanı"],
+    recommendedPkg: "pro"
+  },
+  {
+    id: "guzellik",
+    tab: "✨ Kuaför & Güzellik",
+    title: "Instagram Takipçisini Anında Randevuya Çevirin",
+    desc: "DM'de 'Fiyat nedir?' sorusuna tek tek cevap vermek yerine şeffaf hizmet listesi, önce/sonra galerisi ve saatli WhatsApp randevusu.",
+    points: ["Hizmet & paket fiyat tablosu", "Uzman / ekip tanıtım kartları", "Tarih ve saat seçmeli WhatsApp randevu", "Instagram reklamlarına tam uyumlu vitrin"],
+    recommendedPkg: "vitrin"
+  },
+  {
+    id: "klinik",
+    tab: "🩺 Klinik & Sağlık",
+    title: "Güven Veren Kurumsal Sağlık & Turizm Vitrini",
+    desc: "Yerli ve yabancı hastalar için doktor/tedavi tanıtımı, çok dilli sayfa yapısı ve hızlı ön görüşme formu.",
+    points: ["TR / EN / DE / RU çok dilli yapı", "Tedavi & branş detaylı açıklamaları", "Google Haritalar + konum + hızlı arama", "Yüksek güven veren minimalist tasarım"],
+    recommendedPkg: "vip"
+  },
+  {
+    id: "oto",
+    tab: "🚘 Oto Servis & Esnaf",
+    title: "Bölgenizde Google'dan Gelen Hazır Müşteriyi Yakalayın",
+    desc: "Bakım paketleri, ekspertiz/detaylı temizlik fiyat aralığı, anlık WhatsApp fiyat teklifi ve tek tıkla yol tarifi.",
+    points: ["Hizmet bazlı net fiyat / teklif formu", "Araç modeli & işlem seçerek WhatsApp mesajı", "Yol tarifi + 7/24 acil yol yardım butonu", "Müşteri yorumları & çalışma saatleri"],
+    recommendedPkg: "vitrin"
+  },
+  {
+    id: "turizm",
+    tab: "🏖️ Otel & Turizm",
+    title: "Booking / Acente Komisyonundan Kurtaran Direkt Rezervasyon",
+    desc: "Odalarınızı, turlarınızı veya araç filonuzu yabancı misafirlere kendi dilinde sunun, direkt WhatsApp'tan rezervasyon alın.",
+    points: ["Çok dilli oda / tur / araç kataloğu", "Giriş-çıkış tarihli hızlı fiyat talebi", "Havalimanı transfer & konum rehberi", "Aylık 0 ₺ sunucu masrafıyla kesintisiz yayın"],
+    recommendedPkg: "vip"
+  }
 ];
 
 window.WIZARD_ADDONS = [
@@ -177,8 +230,12 @@ window.FAQS = [
     a: "Hayır! Geleneksel ajansların aksine sitenizi modern, küresel ve ultra hızlı altyapı üzerine kuruyoruz. Aylık barındırma masrafı 0 ₺'dir. Sadece isterseniz kendi alan adınız (.com.tr yaklaşık 200–300 ₺/yıl) için yılda bir kez yenileme ödersiniz."
   },
   {
-    q: "Ödeme nasıl işliyor? Önce siteyi görebilir miyim?",
-    a: "Evet. İsterseniz işe başlamadan önce işletmenize özel ön taslağı 24 saat içinde ücretsiz hazırlayıp telefonunuzdan incelemenizi sağlıyoruz. Onay verip başlamaya karar verdiğinizde %30 ön ödeme ile tam kurulumu tamamlıyor, kalan %70'i site canlıya alınıp teslim edildiğinde alıyoruz."
+    q: "Ödeme nasıl işliyor? İki taraf da nasıl güvende oluyor?",
+    a: "Önce işletmenize özel ön taslağı 24 saat içinde ücretsiz hazırlayıp telefonunuzdan incelemenizi sağlıyoruz. Başlamaya karar verdiğinizde %50 ön ödeme ile tam kurulumu yapıyoruz. Bitmiş siteyi test linkimizden kontrol edip onayladıktan sonra kalan %50 ödeme ile kendi alan adınıza canlı yayına alıyoruz."
+  },
+  {
+    q: "Kendi alan adımı (.com.tr / .com) bağlayabilir miyim? Sonradan içerik değişir mi?",
+    a: "Evet! Mevcut alan adınız varsa ücretsiz bağlıyoruz, yoksa sizin adınıza tescil edip bağlıyoruz. Site yayına girdikten sonra içindeki yazıları, fiyatları ve fotoğrafları dilediğiniz zaman güncelleyebilirsiniz."
   },
   {
     q: "Mevcut fotoğraflarım yok, yine de premium bir sitem olabilir mi?",
@@ -187,10 +244,6 @@ window.FAQS = [
   {
     q: "İnsanlar siteden nasıl sipariş verecek veya randevu alacak?",
     a: "Müşteriniz sitede ürünü/hizmeti seçer, seçeneklerini belirler ve 'WhatsApp ile Gönder' butonuna basar. Size eksiksiz, düzenli bir sipariş/randevu fişi doğrudan WhatsApp mesajı olarak düşer — aracı komisyonu sıfırdır."
-  },
-  {
-    q: "Sonradan fiyatları, telefon numaramı veya fotoğrafları değiştirebilir miyim?",
-    a: "Evet. İster opsiyonel aylık bakım paketimizle bize WhatsApp'tan yazın aynı gün güncelleyelim, ister teslim sonrası tek seferlik küçük güncellemelerle destek alın. VIP pakette canlı güncelleme paneli de kurabiliyoruz."
   },
   {
     q: "Tüm telefonlarda ve mobil internette (4.5G / 5G) sorunsuz açılır mı?",

@@ -1,15 +1,25 @@
-// Ekiz Digital — İnteraktif Fiyat Hesaplayıcı, Paket Seçici & WhatsApp Sipariş Motoru
+// Ekiz Digital — İnteraktif Fiyat Hesaplayıcı, Sektör Sekmeleri & WhatsApp Sipariş Motoru
 (() => {
   const cfg = window.AGENCY_CONFIG;
 
   const state = {
     sectorId: window.SECTORS[0].id,
+    activeSectorTab: window.SECTOR_SOLUTIONS[0].id,
     packageId: "pro",
     addonIds: new Set()
   };
 
   function formatTRY(n) {
     return new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(Math.round(n)) + " ₺";
+  }
+
+  function slugifyDomain(text) {
+    const trMap = { ç: "c", ğ: "g", ı: "i", İ: "i", ö: "o", ş: "s", ü: "u", Ç: "c", Ğ: "g", Ö: "o", Ş: "s", Ü: "u" };
+    const clean = String(text || "")
+      .replace(/[çğıİöşüÇĞÖŞÜ]/g, (ch) => trMap[ch] || ch)
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+    return clean ? `www.${clean.slice(0, 26)}.com.tr` : "www.isletmeniz.com.tr";
   }
 
   function waLink(message) {
@@ -36,7 +46,7 @@
       if (el) el.href = cfg.instagramUrl;
     });
 
-    ["ctaWaBtn", "chWa", "footerWa", "floatWa"].forEach((id) => {
+    ["ctaWaBtn", "chWa", "footerWa", "floatWa", "mobileBarWa"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.href = defaultWaUrl;
     });
@@ -48,10 +58,40 @@
     document.getElementById("chMailText").textContent = cfg.email;
     document.getElementById("chMail").href = `mailto:${cfg.email}`;
 
-    // Populate demo modal sectors
     document.getElementById("dSector").innerHTML = window.SECTORS.map(
       (s) => `<option value="${s.label}">${s.icon} ${s.label}</option>`
     ).join("");
+  }
+
+  function renderSectorShowcase() {
+    document.getElementById("sectorTabs").innerHTML = window.SECTOR_SOLUTIONS.map((s) => `
+      <button type="button" class="sector-tab-btn ${state.activeSectorTab === s.id ? "active" : ""}" data-sector-tab="${s.id}">
+        ${s.tab}
+      </button>
+    `).join("");
+
+    const active = window.SECTOR_SOLUTIONS.find((s) => s.id === state.activeSectorTab) || window.SECTOR_SOLUTIONS[0];
+    const recPkg = window.PACKAGES.find((p) => p.id === active.recommendedPkg) || window.PACKAGES[1];
+
+    document.getElementById("sectorShowcaseBox").innerHTML = `
+      <div>
+        <span class="eyebrow">${active.tab} Çözümü</span>
+        <h3 style="font-family:var(--font-display);font-size:1.55rem;margin-bottom:10px;line-height:1.2;">${active.title}</h3>
+        <p style="color:var(--muted);font-size:0.92rem;">${active.desc}</p>
+        <ul class="sector-points">
+          ${active.points.map((pt) => `<li>${pt}</li>`).join("")}
+        </ul>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:16px;padding:22px;">
+        <span style="font-size:0.75rem;color:var(--gold-strong);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Bu Sektör İçin Önerilen</span>
+        <strong style="display:block;font-family:var(--font-display);font-size:1.35rem;margin:6px 0 4px;">${recPkg.name}</strong>
+        <div style="font-family:var(--font-display);font-size:1.9rem;font-weight:700;color:var(--gold-strong);margin-bottom:12px;">${formatTRY(recPkg.price)}</div>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;">Tek seferlik kurulum • ${recPkg.delivery} teslim • 0 ₺ aylık sunucu kirası</p>
+        <button type="button" class="btn btn-gold" data-apply-sector="${active.id}" data-apply-pkg="${recPkg.id}" style="width:100%;">
+          Bu Sektöre Göre Fiyat Hesapla →
+        </button>
+      </div>
+    `;
   }
 
   function renderPricing() {
@@ -149,8 +189,9 @@
       monthlyEl.style.display = "none";
     }
 
+    const pct = Math.round(cfg.depositRatio * 100);
     document.getElementById("wizardDepositBox").innerHTML =
-      `Başlangıç ön ödemesi (%30): <strong>${formatTRY(deposit)}</strong> — Kalan <strong>${formatTRY(oneTimeTotal - deposit)}</strong> site canlı teslim edilince!`;
+      `Güvenli 2 aşamalı ödeme: <strong>%${pct} (${formatTRY(deposit)})</strong> başlangıçta, kalan <strong>${formatTRY(oneTimeTotal - deposit)}</strong> bitmiş siteyi onaylayıp alan adınıza geçerken!`;
   }
 
   function renderPortfolio() {
@@ -188,17 +229,25 @@
     `).join("");
   }
 
-  // Modals
+  // Modals & Mobile Drawer
   const overlay = document.getElementById("overlay");
+  const mobileDrawer = document.getElementById("mobileDrawer");
 
   function openModal(id) {
-    closeModals();
+    closeAll();
     document.getElementById(id).classList.add("open");
     overlay.classList.add("open");
   }
 
-  function closeModals() {
+  function openDrawer() {
+    closeAll();
+    mobileDrawer.classList.add("open");
+    overlay.classList.add("open");
+  }
+
+  function closeAll() {
     document.querySelectorAll(".modal.open").forEach((m) => m.classList.remove("open"));
+    mobileDrawer.classList.remove("open");
     overlay.classList.remove("open");
   }
 
@@ -217,6 +266,7 @@
 
     const { sector, pkg, oneTimeAddons, monthlyAddons, oneTimeTotal, monthlyTotal, deposit } = computeTotals();
     const refNo = "ED-" + Math.floor(10000 + Math.random() * 90000);
+    const pct = Math.round(cfg.depositRatio * 100);
 
     const lines = [
       isFreeDraft
@@ -226,6 +276,7 @@
       ``,
       `*MÜŞTERİ & İŞLETME:*`,
       `• İşletme: ${biz || "Belirtilecek"}`,
+      biz ? `• Öneri Alan Adı: ${slugifyDomain(biz)}` : null,
       `• Ad Soyad: ${name || "Belirtilecek"}`,
       `• Telefon: ${phone || "Belirtilecek"}`,
       insta ? `• Instagram: ${insta}` : null,
@@ -238,7 +289,7 @@
       note ? `• Özel Not: ${note}` : null,
       ``,
       `*TOPLAM KURULUM: ${formatTRY(oneTimeTotal)}*`,
-      `_(%30 Başlangıç: ${formatTRY(deposit)} • Teslim: ${pkg.delivery})_`
+      `_(%${pct} Başlangıç: ${formatTRY(deposit)} • Kalanı site onayında • Teslim: ${pkg.delivery})_`
     ].filter((l) => l !== null).join("\n");
 
     document.getElementById("orderReceiptText").textContent = lines;
@@ -247,15 +298,23 @@
   }
 
   function bindEvents() {
-    overlay.addEventListener("click", closeModals);
+    overlay.addEventListener("click", closeAll);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModals();
+      if (e.key === "Escape") closeAll();
     });
 
     document.getElementById("openDemoModalBtn").addEventListener("click", () => openModal("demoModal"));
-    document.getElementById("bannerDemoBtn").addEventListener("click", () => openModal("demoModal"));
+    document.getElementById("drawerDemoBtn").addEventListener("click", () => openModal("demoModal"));
+    document.getElementById("openTermsBtn").addEventListener("click", () => openModal("termsModal"));
+    document.getElementById("openMobileMenuBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeMobileMenuBtn").addEventListener("click", closeAll);
+
     document.getElementById("startOrderBtn").addEventListener("click", () => handleStartOrder(false));
     document.getElementById("requestFreeDraftFromWizardBtn").addEventListener("click", () => handleStartOrder(true));
+
+    document.getElementById("wBizName").addEventListener("input", (e) => {
+      document.getElementById("liveDomainPreview").textContent = slugifyDomain(e.target.value);
+    });
 
     document.getElementById("demoForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -266,6 +325,7 @@
       const msg = [
         `✨ *24 SAATTE ÜCRETSİZ TASLAK TALEBİ — ${cfg.brandName.toLocaleUpperCase("tr-TR")}*`,
         `• İşletme Adı: ${biz}`,
+        `• Öneri Alan Adı: ${slugifyDomain(biz)}`,
         `• Sektör: ${sector}`,
         `• Instagram / Not: ${insta}`,
         ``,
@@ -290,8 +350,25 @@
     document.addEventListener("click", (e) => {
       const target = e.target;
 
-      if (target.closest("[data-close-modal]")) {
-        closeModals();
+      if (target.closest("[data-close-modal]") || target.closest("[data-close-drawer]")) {
+        closeAll();
+        return;
+      }
+
+      const tabBtn = target.closest("[data-sector-tab]");
+      if (tabBtn) {
+        state.activeSectorTab = tabBtn.dataset.sectorTab;
+        renderSectorShowcase();
+        return;
+      }
+
+      const applySec = target.closest("[data-apply-sector]");
+      if (applySec) {
+        state.sectorId = applySec.dataset.applySector;
+        state.packageId = applySec.dataset.applyPkg;
+        renderWizard();
+        document.getElementById("fiyat-hesapla").scrollIntoView({ behavior: "smooth" });
+        showToast("✓ Sektör ve önerilen paket hesaplayıcıya yüklendi");
         return;
       }
 
@@ -349,6 +426,7 @@
   }
 
   applyConfig();
+  renderSectorShowcase();
   renderPricing();
   renderWizard();
   renderPortfolio();
