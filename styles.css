@@ -1286,6 +1286,103 @@ button, input, select, textarea {
   box-shadow: var(--shadow-md);
 }
 
+/* Reels Video Explainer Section */
+.explainer-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.plain-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 24px 0 28px;
+}
+
+.plain-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.plain-step-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(226, 184, 107, 0.14);
+  border: 1px solid var(--border-gold);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.plain-step strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  margin-bottom: 3px;
+}
+
+.plain-step p {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.reels-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.phone-frame {
+  width: min(330px, 84vw);
+  aspect-ratio: 9 / 16;
+  border-radius: 34px;
+  padding: 10px;
+  background: linear-gradient(145deg, #272E3D 0%, #11151E 100%);
+  border: 1.5px solid var(--border-gold);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.58), 0 0 40px rgba(226, 184, 107, 0.12);
+  position: relative;
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 25px;
+  overflow: hidden;
+  background: #0A0C10;
+  position: relative;
+}
+
+.phone-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.domain-overlay-tag {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 12, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #E8ECF2;
+  font-size: 0.7rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
 /* Portfolio Filter & Live UI Mockup Cards */
 .portfolio-filters {
   display: flex;
@@ -1690,7 +1787,7 @@ button, input, select, textarea {
   .menu-btn { display: grid; }
   .benefits-grid, .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pricing-grid, .portfolio-grid, .safeguard-grid { grid-template-columns: 1fr; }
-  .wizard-layout, .cta-panel, .sector-showcase-box { grid-template-columns: 1fr; }
+  .wizard-layout, .cta-panel, .sector-showcase-box, .explainer-grid { grid-template-columns: 1fr; }
   .summary-card { position: static; }
 }
 

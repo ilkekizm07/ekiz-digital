@@ -218,30 +218,12 @@
     });
 
     document.getElementById("portfolioGrid").innerHTML = items.map((item) => {
-      const mediaHtml = item.mockup
-        ? `
-          <div class="ui-mockup ${item.mockup.theme}">
-            <div class="mock-chrome">
-              <div class="mock-dots"><i></i><i></i><i></i></div>
-              <span class="mock-url">🔒 ${item.mockup.url}</span>
-            </div>
-            <div class="mock-body">
-              <div class="mock-eyebrow">${item.mockup.eyebrow}</div>
-              <div class="mock-headline">${item.mockup.headline}</div>
-              <div class="mock-pills">
-                ${item.mockup.pills.map((pl) => `<span>${pl}</span>`).join("")}
-              </div>
-            </div>
-            <span class="mock-cta-bar">${item.mockup.cta}</span>
-          </div>
-        `
-        : `<img src="${item.image}" alt="${item.title}" loading="lazy" />`;
-
       return `
         <article class="portfolio-card">
           <div class="portfolio-media">
-            ${mediaHtml}
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
             <span class="p-badge ${item.type}">${item.badge}</span>
+            ${item.domainTag ? `<span class="domain-overlay-tag">🔒 ${item.domainTag}</span>` : ""}
           </div>
           <div class="portfolio-body">
             <div class="portfolio-sector">${item.sector}</div>
@@ -438,6 +420,7 @@
     });
 
     document.getElementById("openDemoModalBtn").addEventListener("click", () => openModal("demoModal"));
+    document.getElementById("explainerDemoBtn")?.addEventListener("click", () => openModal("demoModal"));
     document.getElementById("drawerDemoBtn").addEventListener("click", () => openModal("demoModal"));
     document.getElementById("openTermsBtn").addEventListener("click", () => openModal("termsModal"));
     document.getElementById("openMobileMenuBtn").addEventListener("click", openDrawer);
