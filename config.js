@@ -1,10 +1,10 @@
-// Ekiz Digital — Marka, İletişim & Fiyat Ayarları
-// Marka adını, fiyatları, WhatsApp numarasını veya Instagram hesabını sadece buradan değiştirebilirsiniz.
+// Ekiz Digital — Marka, İletişim, 2026 Piyasa Kıyaslı Fiyat & İçerik Ayarları
+// Marka adını, fiyatları, WhatsApp numarasını veya Instagram hesabını tek noktadan yönetebilirsiniz.
 
 window.AGENCY_CONFIG = {
   brandName: "Ekiz Digital",
   brandMark: "ED",
-  tagline: "Web Tasarım & Dijital Vitrin Stüdyosu",
+  tagline: "Antalya Web Tasarım & Dijital Vitrin Stüdyosu",
   siteUrl: "https://ilkekizm07.github.io/ekiz-digital/",
   phoneDisplay: "0539 649 84 38",
   phoneHref: "+905396498438",
@@ -13,10 +13,10 @@ window.AGENCY_CONFIG = {
   instagramUrl: "https://instagram.com/ilkekizm07",
   email: "ioa05832@gmail.com",
   formEndpoint: "https://formsubmit.co/ajax/ioa05832@gmail.com",
-  location: "Antalya & Tüm Türkiye (Online Hizmet)",
+  location: "Antalya (Muratpaşa, Lara, Konyaaltı) & Tüm Türkiye",
   depositRatio: 0.50,
   includedRevisions: 2,
-  // İsteğe bağlı: Shopier kredi kartı ödeme linkleri eklediğinizde kartla ödeme butonu otomatik aktif olur
+  // İsteğe bağlı: Shopier / iyzico ödeme linki eklediğinizde kartla ödeme butonu otomatik görünür
   shopierLinks: {
     vitrin: "",
     pro: "",
@@ -30,18 +30,18 @@ window.PACKAGES = [
     name: "Başlangıç Vitrin",
     badge: "Hızlı Başlangıç",
     featured: false,
-    price: 3900,
-    oldPrice: 5500,
-    delivery: "2 – 3 Gün",
-    summary: "Instagram'dan ve Google'dan gelen müşteriyi güvenle karşılayan, hızlı ve şık tek sayfa işletme sitesi.",
+    price: 5900,
+    oldPrice: 8500,
+    delivery: "2 – 3 İş Günü",
+    summary: "Instagram'dan ve Google'dan gelen müşteriyi güvenle karşılayan, 95+ mobil hızlı ve modern tek sayfa işletme sitesi.",
     idealFor: "Kuaför, kafe, diyetisyen, avukat, emlak danışmanı, yerel esnaf",
     features: [
-      "Özel, sıfırdan modern tek sayfa tasarım",
-      "%100 mobil & 5G telefon uyumlu ekran",
-      "Siteden direkt form + WhatsApp + Instagram + Arama yönlendirmesi",
-      "Google Haritalar konum & yol tarifi entegrasyonu",
-      "Ücretsiz SSL güvenlik sertifikası & hızlı yayın",
-      "2 tur ücretsiz revize • Aylık sunucu kirası YOK"
+      "Markanıza özel sıfırdan modern tek sayfa tasarım (hazır şablon değil)",
+      "%100 mobil, 5G uyumlu & Core Web Vitals hız optimizasyonu",
+      "Siteden direkt form + WhatsApp + Instagram + tek tık arama",
+      "Google Haritalar konum, yol tarifi & temel yerel SEO kurulumu",
+      "Ücretsiz SSL güvenlik sertifikası & %100 müşteri adına domain sahipliği",
+      "2 tur ücretsiz revize • Aylık sunucu (hosting) kirası 0 ₺"
     ]
   },
   {
@@ -49,37 +49,37 @@ window.PACKAGES = [
     name: "Pro İşletme & Sipariş",
     badge: "En Çok Tercih Edilen",
     featured: true,
-    price: 7900,
-    oldPrice: 11500,
-    delivery: "4 – 5 Gün",
-    summary: "Ürünlerini veya hizmetlerini fiyatlarıyla sergilemek ve doğrudan siteden, WhatsApp'tan veya Instagram'dan sipariş/randevu almak isteyenler için.",
+    price: 11900,
+    oldPrice: 16500,
+    delivery: "4 – 5 İş Günü",
+    summary: "Ürünlerini veya hizmetlerini fiyatlarıyla sergileyip doğrudan siteden, WhatsApp'tan veya kart linkiyle komisyonsuz sipariş/randevu almak isteyenler için.",
     idealFor: "Çiçekçi, restoran & QR menü, butik, oto servis, güzellik merkezi",
     features: [
       "Başlangıç paketindeki tüm özellikler dahil",
-      "Fiyatlı & kategorili interaktif ürün/hizmet kataloğu",
-      "Çok kanallı sipariş: Siteden Direkt + WhatsApp + Instagram + Kredi Kartı Linki",
-      "İnteraktif fiyat hesaplayıcı veya QR Menü / Randevu modülü",
-      "Google arama uyumlu temel SEO kurulumu",
-      "Teslim sonrası 1 ay ücretsiz metin & fiyat güncellemesi"
+      "Fiyatlı & kategorili interaktif ürün / hizmet / QR menü kataloğu",
+      "Çok kanallı sipariş: Siteden Direkt + WhatsApp Fişi + Instagram + Kart Linki",
+      "İnteraktif fiyat hesaplayıcı, sepet veya saatli online randevu modülü",
+      "Google Search Console & Antalya/bölge odaklı teknik SEO altyapısı",
+      "Teslim sonrası 30 gün ücretsiz metin, fiyat & fotoğraf güncellemesi"
     ]
   },
   {
     id: "vip",
     name: "Kurumsal & Çok Dilli VIP",
-    badge: "Turizm & Kurumsal",
+    badge: "Turizm, Klinik & Kurumsal",
     featured: false,
-    price: 14900,
-    oldPrice: 21000,
-    delivery: "7 – 10 Gün",
-    summary: "Yabancı turistlere, kurumsal müşterilere veya yüksek prestijli markalara hitap eden tam donanımlı dijital vitrin.",
-    idealFor: "Otel, klinik, estetik/diş merkezi, rent-a-car, ihracat & kurumsal firmalar",
+    price: 21900,
+    oldPrice: 29500,
+    delivery: "7 – 10 İş Günü",
+    summary: "Yerli ve yabancı misafirlere, sağlık turizmine veya yüksek prestijli markalara hitap eden çok dilli, tam donanımlı dijital merkez.",
+    idealFor: "Butik otel, villa kiralama, diş & estetik klinik, rent-a-car, kurumsal firmalar",
     features: [
       "Pro paketindeki tüm özellikler dahil",
-      "Çoklu dil desteği (TR / EN / DE / RU seçenekleri)",
-      "Canlı fiyat & içerik güncelleme paneli altyapısı",
-      "İşletmeye özel 8 adet stüdyo kalitesinde görsel prodüksiyon",
-      "Google Haritalar & İşletme Profili optimizasyon desteği",
-      "Öncelikli teknik destek & özel alan adı bağlantısı"
+      "Çoklu dil altyapısı (TR / EN / DE / RU dil seçici & SEO uyumu)",
+      "Kolay fiyat & içerik güncelleme yapısı + kurumsal e-posta kurulum desteği",
+      "İşletmeye özel 8 adet stüdyo kalitesinde özgün görsel prodüksiyon",
+      "Google İşletme Profili (Haritalar) & yerel SEO üst sıra optimizasyonu",
+      "60 gün öncelikli WhatsApp teknik destek & özel alan adı bağlantısı"
     ]
   }
 ];
@@ -89,7 +89,7 @@ window.SECTORS = [
   { id: "restoran", label: "Restoran, Kafe & Pastane", icon: "☕" },
   { id: "guzellik", label: "Kuaför, Güzellik & Estetik", icon: "✨" },
   { id: "klinik", label: "Klinik, Diş & Sağlık", icon: "🩺" },
-  { id: "turizm", label: "Otel, Pansiyon & Turizm", icon: "🏖️" },
+  { id: "turizm", label: "Otel, Villa & Turizm", icon: "🏖️" },
   { id: "oto", label: "Oto Servis, Yıkama & Galeri", icon: "🚘" },
   { id: "ofis", label: "Avukat, Emlak & Danışmanlık", icon: "🏛️" },
   { id: "diger", label: "Diğer / Kişisel Marka", icon: "🚀" }
@@ -107,9 +107,9 @@ window.SECTOR_SOLUTIONS = [
   {
     id: "restoran",
     tab: "☕ Restoran & Kafe",
-    title: "Işık Hızında QR Menü & Masa Rezervasyonu",
-    desc: "PDF indirten yavaş menüler yerine tek taramada açılan fotoğraflı dijital menü, çok dilli turist desteği ve doğrudan masa rezervasyonu.",
-    points: ["Masa QR kodu hazır teslim", "Türkçe + İngilizce / Rusça / Almanca menü", "Tek tıkla Google yorum artırma linki", "Günlük kampanya & şefin önerisi alanı"],
+    title: "Yıllık Aboneliksiz, Işık Hızında QR Menü & Rezervasyon",
+    desc: "Her yıl 5.000 – 10.000 ₺ QR menü aboneliği ödemeyin. Tek taramada açılan fotoğraflı dijital menü, çok dilli turist desteği ve doğrudan masa rezervasyonu tek seferlik kurulumla sizin olur.",
+    points: ["Masa QR kodları baskıya hazır teslim", "Türkçe + İngilizce / Rusça / Almanca menü", "Tek tıkla Google yorum artırma linki", "Günlük kampanya & şefin önerisi alanı"],
     recommendedPkg: "pro"
   },
   {
@@ -123,8 +123,8 @@ window.SECTOR_SOLUTIONS = [
   {
     id: "klinik",
     tab: "🩺 Klinik & Sağlık",
-    title: "Güven Veren Kurumsal Sağlık & Turizm Vitrini",
-    desc: "Yerli ve yabancı hastalar için doktor/tedavi tanıtımı, çok dilli sayfa yapısı ve hızlı ön görüşme formu.",
+    title: "Güven Veren Kurumsal Sağlık & Sağlık Turizmi Vitrini",
+    desc: "Yerli ve yabancı hastalar için doktor/tedavi tanıtımı, mevzuata uygun sade güven mimarisi, çok dilli sayfa yapısı ve hızlı ön görüşme formu.",
     points: ["TR / EN / DE / RU çok dilli yapı", "Tedavi & branş detaylı açıklamaları", "Google Haritalar + konum + hızlı arama", "Yüksek güven veren minimalist tasarım"],
     recommendedPkg: "vip"
   },
@@ -132,15 +132,15 @@ window.SECTOR_SOLUTIONS = [
     id: "oto",
     tab: "🚘 Oto Servis & Esnaf",
     title: "Bölgenizde Google'dan Gelen Hazır Müşteriyi Yakalayın",
-    desc: "Bakım paketleri, ekspertiz/detaylı temizlik fiyat aralığı, anlık online/WhatsApp fiyat teklifi ve tek tıkla yol tarifi.",
+    desc: "Bakım paketleri, ekspertiz/seramik/PPF fiyat aralığı, anlık online/WhatsApp fiyat teklifi ve tek tıkla yol tarifi.",
     points: ["Hizmet bazlı net fiyat / teklif formu", "Araç modeli & işlem seçerek hızlı talep", "Yol tarifi + 7/24 acil yol yardım butonu", "Müşteri yorumları & çalışma saatleri"],
-    recommendedPkg: "vitrin"
+    recommendedPkg: "pro"
   },
   {
     id: "turizm",
-    tab: "🏖️ Otel & Turizm",
-    title: "Booking / Acente Komisyonundan Kurtaran Direkt Rezervasyon",
-    desc: "Odalarınızı, turlarınızı veya araç filonuzu yabancı misafirlere kendi dilinde sunun, direkt siteden veya WhatsApp'tan rezervasyon alın.",
+    tab: "🏖️ Otel, Villa & Turizm",
+    title: "Acente Komisyonundan Kurtaran 4 Dilli Direkt Rezervasyon",
+    desc: "Antalya'daki odalarınızı, villalarınızı, turlarınızı veya araç filonuzu yabancı misafirlere kendi dilinde sunun; direkt siteden veya WhatsApp'tan komisyonsuz rezervasyon alın.",
     points: ["Çok dilli oda / tur / araç kataloğu", "Giriş-çıkış tarihli hızlı fiyat talebi", "Havalimanı transfer & konum rehberi", "Aylık 0 ₺ sunucu masrafıyla kesintisiz yayın"],
     recommendedPkg: "vip"
   }
@@ -150,43 +150,43 @@ window.WIZARD_ADDONS = [
   {
     id: "multilang",
     name: "Çoklu Dil Desteği (TR / EN / RU / DE)",
-    desc: "Yabancı müşteriler ve turistler için eksiksiz dil seçici",
-    price: 2500,
+    desc: "Antalya turizmi ve yabancı müşteriler için eksiksiz dil seçici",
+    price: 3500,
     monthly: false
   },
   {
     id: "qrmenu",
-    name: "QR Menü veya Online Randevu Modülü",
-    desc: "Masanızda okutulan hızlı dijital menü veya saatli randevu formu",
-    price: 1500,
+    name: "QR Menü veya Saatli Online Randevu Modülü",
+    desc: "Yıllık kirası olmayan hızlı dijital menü veya randevu formu",
+    price: 2000,
     monthly: false
   },
   {
     id: "visuals",
     name: "8 Adet Özel Stüdyo Görsel Prodüksiyon",
     desc: "Profesyonel fotoğrafınız yoksa markanıza özel lüks görseller",
-    price: 1500,
+    price: 2000,
     monthly: false
   },
   {
     id: "seo",
-    name: "Google Haritalar & Yerel SEO Paketi",
-    desc: "Bölgenizdeki aramalarda öne çıkmanız için teknik optimizasyon",
-    price: 1000,
+    name: "Google Haritalar & Yerel SEO Kurulumu",
+    desc: "Google İşletme Profili + Search Console + yerel arama optimizasyonu",
+    price: 1500,
     monthly: false
   },
   {
     id: "domain",
-    name: ".com.tr Alan Adı + Profesyonel Bağlantı",
-    desc: "İlk yıl alan adı tescili ve DNS / HTTPS kurulumu dahil",
-    price: 500,
+    name: ".com.tr / .com Alan Adı + Kurumsal E-posta Yönlendirme",
+    desc: "İlk yıl müşteri adına alan adı tescili ve DNS / HTTPS bağlantısı",
+    price: 850,
     monthly: false
   },
   {
     id: "care",
-    name: "Aylık Bakım, Fiyat & Kampanya Güncelleme",
-    desc: "Zorunlu değil — her ay dilediğiniz fiyat/fotoğraf değişikliğini biz yapalım",
-    price: 750,
+    name: "Opsiyonel Aylık Bakım, Fiyat & Kampanya Güncelleme",
+    desc: "Zorunlu değil — her ay dilediğiniz menü/fiyat/fotoğraf değişikliğini biz yapalım",
+    price: 950,
     monthly: true
   }
 ];
@@ -200,6 +200,7 @@ window.PORTFOLIO = [
     type: "live",
     badge: "● Canlı Yayın",
     image: "assets/images/portfolio-florist.jpg",
+    domainTag: "Canlı Test Edilebilir",
     description: "8 özel stüdyo görselli katalog, boyut/çikolata özelleştirme, interaktif 'Kendi Buketini Tasarla' hesaplayıcısı ve otomatik sipariş fişi.",
     liveUrl: "https://ilkekizm07.github.io/gungor-baba-cicekcilik/",
     tags: ["Pro Paket", "Canlı Sepet", "Buket Hesaplayıcı"]
@@ -207,30 +208,32 @@ window.PORTFOLIO = [
   {
     id: "akdeniz-cafe",
     title: "Akdeniz Artisan Cafe & QR Menü",
-    sector: "Yeme-İçme & Dijital Menü",
+    sector: "Yeme-İçme & Dijital Menü • Antalya",
     filter: "commerce",
     type: "concept",
     badge: "Sektör Örneği",
     image: "assets/images/concept-cafe.jpg",
-    description: "Telefonla anında açılan fotoğraflı QR menü, masa rezervasyonu, çok dilli menü geçişi ve tek tıkla Google yorum yönlendirmesi.",
+    domainTag: "akdenizcafe.com.tr",
+    description: "Yıllık QR menü abonelik ücreti olmadan anında açılan fotoğraflı dijital menü, masa rezervasyonu, çok dilli menü geçişi ve Google yorum linki.",
     presetSector: "restoran",
     presetPackage: "pro",
     presetAddons: ["qrmenu"],
-    tags: ["QR Menü", "Rezervasyon", "Hızlı Mobil"]
+    tags: ["0 ₺/Yıl QR Menü", "Rezervasyon", "Hızlı Mobil"]
   },
   {
     id: "nova-clinic",
     title: "Nova Estetik & Diş Kliniği",
-    sector: "Sağlık, Klinik & Turizm",
+    sector: "Sağlık Turizmi & Klinik • Antalya",
     filter: "service",
     type: "concept",
     badge: "Sektör Örneği",
     image: "assets/images/concept-clinic.jpg",
-    description: "Güven veren minimalist mimari, tedavi açıklamaları, TR/EN/DE çoklu dil seçeneği ve doğrudan / WhatsApp ön muayene randevusu.",
+    domainTag: "novaklinik.com.tr",
+    description: "Güven veren minimalist mimari, tedavi açıklamaları, TR/EN/DE/RU çoklu dil seçeneği ve doğrudan / WhatsApp ön muayene randevusu.",
     presetSector: "klinik",
     presetPackage: "vip",
     presetAddons: ["multilang", "seo"],
-    tags: ["Çoklu Dil", "Online Randevu", "Kurumsal"]
+    tags: ["4 Dil", "Online Randevu", "Sağlık Turizmi"]
   },
   {
     id: "apex-auto",
@@ -281,27 +284,31 @@ window.PORTFOLIO = [
 
 window.FAQS = [
   {
-    q: "Siteyi yaptırdıktan sonra her ay sunucu (hosting) kirası ödeyecek miyim?",
-    a: "Hayır! Geleneksel ajansların aksine sitenizi modern, küresel ve ultra hızlı altyapı üzerine kuruyoruz. Aylık barındırma masrafı 0 ₺'dir. Sadece isterseniz kendi alan adınız (.com.tr yaklaşık 200–300 ₺/yıl) için yılda bir kez yenileme ödersiniz."
+    q: "Siteyi yaptırdıktan sonra her ay sunucu (hosting) kirası veya yıllık yüksek yenileme ödeyecek miyim?",
+    a: "Hayır! Geleneksel ajansların ve kiralık sistemlerin (Wix, QR menü SaaS vb.) her yıl 3.500 – 10.000 ₺ yenileme ücretinin aksine sitenizi modern küresel statik altyapıda yayınlıyoruz. Aylık barındırma kirası 0 ₺'dir. Yalnızca kendi özel alan adınız (.com.tr / .com) için yılda bir kez alan adı sağlayıcınıza standart tescil yenilemesi ödersiniz."
+  },
+  {
+    q: "Alan adı (domain) ve kaynak kodları kimin adına oluyor? Sonradan başka yere taşıyabilir miyim?",
+    a: "%100 sizin adınıza! Piyasadaki bazı firmalar gibi alan adınızı kendi üzerimize kilitlemiyoruz. Domain tamamen sizin veya şirketinizin hesabına tescil edilir, site dosyalarınız ve kaynak kodlarınız teslim edilir."
+  },
+  {
+    q: "Fiyatlar neden geleneksel Antalya ajanslarına göre bu kadar avantajlı? Kaliteden mi kısılıyor?",
+    a: "Kesinlikle hayır — aksine geleneksel ajanslardaki ağır, yavaş ve güvenlik açığı dolu hazır WordPress temaları yerine el yapımı, hafif, 95+ mobil hızlı modern kodlama kullanıyoruz. Büyük ofis kirası ve aracı ekip maliyetleri olmadığı için aynı stüdyo kalitesini yarı fiyatına ve 3–6 hafta yerine 2–5 günde teslim edebiliyoruz."
   },
   {
     q: "İnsanlar siteden nasıl sipariş verecek veya randevu alacak? Sadece WhatsApp mı var?",
-    a: "Hayır, tüm kanallar tek sitede birleşir! Müşteriniz isterse WhatsApp'a hiç gitmeden doğrudan sitenizdeki sipariş/randevu formunu doldurup talebini anında e-postanıza ve sisteminize düşürebilir; isterse tek tıkla WhatsApp veya Instagram DM'den yazabilir. Arzu ederseniz Shopier / sanal POS bağlantısıyla kredi kartı ve taksitli online ödeme de ekleyebiliyoruz."
+    a: "Tüm kanallar tek sitede birleşir: Müşteriniz isterse WhatsApp'a hiç gitmeden doğrudan sitenizdeki sipariş/randevu formunu doldurup talebini anında e-postanıza düşürebilir; isterse tek tıkla WhatsApp veya Instagram DM'den yazabilir. Arzu ederseniz Shopier / iyzico bağlantısıyla kredi kartı ve taksitli online ödeme de ekliyoruz."
   },
   {
-    q: "Ödeme nasıl işliyor? İki taraf da nasıl güvende oluyor?",
-    a: "Önce işletmenize özel ön taslağı 24 saat içinde ücretsiz hazırlayıp telefonunuzdan incelemenizi sağlıyoruz. Başlamaya karar verdiğinizde %50 ön ödeme ile tam kurulumu yapıyoruz. Bitmiş siteyi test linkimizden kontrol edip onayladıktan sonra kalan %50 ödeme ile kendi alan adınıza canlı yayına alıyoruz."
+    q: "Ödeme nasıl işliyor? Görmeden ödeme yapmaktan çekiniyorum.",
+    a: "Sıfır riskle çalışıyoruz: Önce işletmenize özel tek sayfalık ön taslağı 24 saat içinde ücretsiz hazırlayıp telefonunuza gönderiyoruz. Beğenip başlamaya karar verirseniz %50 başlangıç ödemesiyle tam kurulumu yapıyoruz; kalan %50 ödeme ancak bitmiş siteyi kontrol edip onayladıktan sonra alınır."
   },
   {
-    q: "Kendi alan adımı (.com.tr / .com) bağlayabilir miyim? Sonradan içerik değişir mi?",
-    a: "Evet! Mevcut alan adınız varsa ücretsiz bağlıyoruz, yoksa sizin adınıza tescil edip bağlıyoruz. Site yayına girdikten sonra içindeki yazıları, fiyatları ve fotoğrafları dilediğiniz zaman güncelleyebilirsiniz."
+    q: "Google'da ve Google Haritalar'da üst sıralarda çıkmam için ne yapıyorsunuz?",
+    a: "Tüm sitelerimizi temiz semantik HTML5, yüksek mobil hız (Core Web Vitals), SSL, Open Graph ve bölgesel SEO (Antalya / ilçe + sektör anahtar kelimeleri) standartlarıyla kuruyoruz. Pro ve VIP paketlerde Google Search Console ve Google İşletme Profili (Haritalar) kurulumunu da destekliyoruz."
   },
   {
-    q: "Mevcut fotoğraflarım yok, yine de premium bir sitem olabilir mi?",
-    a: "Kesinlikle. Kendi fotoğraflarınız varsa doğrudan kullanıyoruz; yoksa işletmenizin tarzına uygun stüdyo kalitesinde özgün görselleri biz üretip siteye yerleştiriyoruz."
-  },
-  {
-    q: "Tüm telefonlarda ve mobil internette (4.5G / 5G) sorunsuz açılır mı?",
-    a: "Evet. Sitenizi hem iPhone hem Android cihazlarda gerçek mobil ölçülerde test ediyor, Türkiye'deki tüm operatörlerde (Turkcell, Türk Telekom, Vodafone 5G dahil) sorunsuz ve hızlı açılan altyapıda yayınlıyoruz."
+    q: "Site bittikten sonra fiyat veya fotoğraf değiştirmek istersem ne olacak?",
+    a: "Pro pakette ilk 30 gün, VIP pakette ilk 60 gün küçük metin/fiyat/görsel güncellemeleri ücretsizdir. Sonrasında isterseniz opsiyonel aylık bakım desteğimizle her ay limitsiz güncelleme alabilir, isterseniz tek seferlik küçük revize talep edebilir veya kolay yapılandırma dosyasından kendiniz değiştirebilirsiniz."
   }
 ];

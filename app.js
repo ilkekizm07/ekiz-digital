@@ -436,7 +436,19 @@
 
     document.getElementById("directOrderBtn").addEventListener("click", () => handleOrder("direct"));
     document.getElementById("startOrderBtn").addEventListener("click", () => handleOrder("whatsapp"));
-    document.getElementById("requestFreeDraftFromWizardBtn").addEventListener("click", () => handleOrder("draft"));
+    document.getElementById("requestFreeDraftFromWizardBtn").addEventListener("click", () => {
+      const biz = document.getElementById("wBizName").value.trim();
+      const phone = document.getElementById("wPhone").value.trim();
+      if (!biz || !phone) {
+        const sec = window.SECTORS.find((s) => s.id === state.sectorId);
+        if (sec) document.getElementById("dSector").value = sec.label;
+        if (biz) document.getElementById("dBiz").value = biz;
+        if (phone) document.getElementById("dPhone").value = phone;
+        openModal("demoModal");
+        return;
+      }
+      handleOrder("draft");
+    });
 
     document.getElementById("wBizName").addEventListener("input", (e) => {
       document.getElementById("liveDomainPreview").textContent = slugifyDomain(e.target.value);

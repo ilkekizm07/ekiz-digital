@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ilkekizm07.github.io/ekiz-digital/sitemap.xml

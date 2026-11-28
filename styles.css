@@ -1567,6 +1567,71 @@ button, input, select, textarea {
   color: #8FF2C1;
 }
 
+/* Technical Trust Strip & Local SEO Band */
+.trust-tech-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.trust-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #DCE3EE;
+}
+
+.local-seo-band {
+  background: linear-gradient(180deg, #10141C 0%, #0A0C10 100%);
+  border-top: 1px solid var(--border);
+  padding: 36px 0;
+}
+
+.local-seo-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.local-seo-inner strong {
+  color: var(--gold-strong);
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+}
+
+.local-seo-inner p {
+  color: var(--muted);
+  font-size: 0.86rem;
+  max-width: 920px;
+  margin-top: 4px;
+}
+
+.local-seo-inner p strong {
+  color: #DDE4EE;
+  font-family: var(--font-sans);
+  font-size: inherit;
+}
+
+.seo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seo-chips span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #B8C4D4;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+}
+
 /* Comparison Table */
 .compare-wrap {
   overflow-x: auto;
