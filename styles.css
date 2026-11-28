@@ -1634,7 +1634,204 @@ button, input, select, textarea {
   border: 1px solid var(--border);
 }
 
-/* Comparison Table */
+/* Clear VS Comparison Cards (Us vs Others — Zero Confusion on Mobile & Desktop) */
+.vs-section-head {
+  margin-top: 44px;
+  margin-bottom: 18px;
+}
+
+.vs-section-head h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.vs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.vs-card {
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.vs-card.vs-us {
+  background: linear-gradient(165deg, #101A14 0%, #090C11 60%, #141007 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 24px 64px rgba(242, 193, 78, 0.16), 0 0 0 1px rgba(16, 229, 139, 0.14);
+}
+
+.vs-card.vs-others {
+  background: linear-gradient(165deg, #130B0D 0%, #090A0E 100%);
+  border: 1.5px solid rgba(255, 86, 102, 0.34);
+}
+
+.vs-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.vs-badge-us {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #FFE492, #F2C14E);
+  color: #040507;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.vs-pill-save {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 229, 139, 0.16);
+  border: 1px solid rgba(16, 229, 139, 0.45);
+  color: #7CFAC2;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.vs-badge-other {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 86, 102, 0.16);
+  border: 1px solid rgba(255, 86, 102, 0.48);
+  color: #FF99A3;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.vs-pill-warn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 86, 102, 0.35);
+  color: #FFB2BA;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.vs-hero-price {
+  padding: 18px 20px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.36);
+  border: 1px solid var(--border);
+}
+
+.vs-card.vs-us .vs-hero-price {
+  border-color: rgba(242, 193, 78, 0.34);
+}
+
+.vs-price-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.vs-hero-price strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  color: var(--gold-strong);
+  line-height: 1.15;
+}
+
+.vs-hero-price strong span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #E8EEF5;
+}
+
+.vs-hero-price strong.other-price {
+  color: #FF7B87;
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 123, 135, 0.7);
+}
+
+.vs-hero-price strong.other-price span {
+  color: #C49BA0;
+}
+
+.vs-hero-price small {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.vs-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vs-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.vs-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.vs-ico.ok {
+  background: rgba(16, 229, 139, 0.18);
+  border: 1px solid rgba(16, 229, 139, 0.55);
+  color: var(--emerald);
+}
+
+.vs-ico.no {
+  background: rgba(255, 86, 102, 0.16);
+  border: 1px solid rgba(255, 86, 102, 0.45);
+  color: #FF7B87;
+}
+
+.vs-list strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.vs-card.vs-others .vs-list strong {
+  color: #E2C8CC;
+}
+
+.vs-list p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Comparison Table (legacy fallback) */
 .compare-wrap {
   overflow-x: auto;
   border-radius: var(--radius-lg);
@@ -1861,7 +2058,7 @@ button, input, select, textarea {
   .nav-links { display: none; }
   .menu-btn { display: grid; }
   .benefits-grid, .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pricing-grid, .portfolio-grid, .safeguard-grid { grid-template-columns: 1fr; }
+  .pricing-grid, .portfolio-grid, .safeguard-grid, .vs-grid { grid-template-columns: 1fr; }
   .wizard-layout, .cta-panel, .sector-showcase-box, .explainer-grid { grid-template-columns: 1fr; }
   .summary-card { position: static; }
 }
