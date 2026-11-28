@@ -1,18 +1,18 @@
 :root {
-  --bg: #0A0C10;
-  --bg-elev: #12161E;
-  --bg-card: #161B25;
-  --surface-glass: rgba(18, 22, 30, 0.84);
-  --text: #F5F7FA;
-  --muted: #9AA3B2;
-  --gold: #E2B86B;
-  --gold-strong: #F0CA82;
-  --emerald: #22C57B;
-  --emerald-dark: #179A5E;
-  --border: rgba(255, 255, 255, 0.10);
-  --border-gold: rgba(226, 184, 107, 0.36);
-  --shadow-md: 0 18px 46px rgba(0, 0, 0, 0.36);
-  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.55);
+  --bg: #030406;
+  --bg-elev: #080A0F;
+  --bg-card: #0D1017;
+  --surface-glass: rgba(5, 6, 9, 0.88);
+  --text: #FFFFFF;
+  --muted: #A4AEBE;
+  --gold: #F2C14E;
+  --gold-strong: #FFE082;
+  --emerald: #10E58B;
+  --emerald-dark: #0BB36C;
+  --border: rgba(255, 255, 255, 0.11);
+  --border-gold: rgba(242, 193, 78, 0.44);
+  --shadow-md: 0 20px 52px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 32px 84px rgba(0, 0, 0, 0.82);
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 26px;
@@ -65,12 +65,12 @@ button, input, select, textarea {
 
 /* Promo Top Bar */
 .promo-bar {
-  background: linear-gradient(90deg, #171D28 0%, #1F1B14 50%, #171D28 100%);
+  background: linear-gradient(90deg, #06080C 0%, #1C1507 50%, #06080C 100%);
   border-bottom: 1px solid var(--border-gold);
   padding: 9px 0;
   font-size: 0.8rem;
   text-align: center;
-  color: #E8DCC4;
+  color: #F6E5BD;
 }
 
 .promo-bar strong {
@@ -210,14 +210,15 @@ button, input, select, textarea {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, var(--gold-strong) 0%, var(--gold) 100%);
-  color: #0B0D10;
-  box-shadow: 0 10px 28px rgba(226, 184, 107, 0.22);
+  background: linear-gradient(135deg, #FFE492 0%, #F2C14E 55%, #D99B26 100%);
+  color: #040507;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(242, 193, 78, 0.30);
 }
 
 .btn-gold:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 36px rgba(226, 184, 107, 0.34);
+  box-shadow: 0 14px 40px rgba(242, 193, 78, 0.48);
 }
 
 .btn-outline {
@@ -228,19 +229,20 @@ button, input, select, textarea {
 
 .btn-outline:hover {
   border-color: var(--gold);
-  background: rgba(226, 184, 107, 0.10);
+  background: rgba(242, 193, 78, 0.12);
 }
 
 .btn-whatsapp {
-  background: var(--emerald);
-  color: #061A10;
+  background: linear-gradient(135deg, #25F49C 0%, #10E58B 100%);
+  color: #03140B;
   font-weight: 700;
+  box-shadow: 0 10px 26px rgba(16, 229, 139, 0.25);
 }
 
 .btn-whatsapp:hover {
-  background: #2AD688;
+  background: #36FAA6;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(34, 197, 123, 0.3);
+  box-shadow: 0 14px 36px rgba(16, 229, 139, 0.42);
 }
 
 .btn-instagram {
@@ -265,9 +267,9 @@ button, input, select, textarea {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(circle at 18% 20%, rgba(226, 184, 107, 0.14), transparent 44%),
-    radial-gradient(circle at 82% 80%, rgba(34, 197, 123, 0.10), transparent 42%),
-    linear-gradient(96deg, rgba(10, 12, 16, 0.96) 0%, rgba(10, 12, 16, 0.82) 52%, rgba(10, 12, 16, 0.45) 100%),
+    radial-gradient(circle at 18% 22%, rgba(242, 193, 78, 0.22), transparent 44%),
+    radial-gradient(circle at 80% 78%, rgba(16, 229, 139, 0.16), transparent 42%),
+    linear-gradient(96deg, rgba(3, 4, 6, 0.98) 0%, rgba(3, 4, 6, 0.86) 52%, rgba(3, 4, 6, 0.42) 100%),
     url('assets/images/hero-showcase.jpg');
   background-size: cover;
   background-position: center right;
@@ -472,9 +474,9 @@ button, input, select, textarea {
 }
 
 .price-card.featured {
-  background: linear-gradient(180deg, #1A202D 0%, #141821 100%);
+  background: linear-gradient(180deg, #131109 0%, #090B10 100%);
   border: 1.5px solid var(--gold);
-  box-shadow: 0 22px 60px rgba(226, 184, 107, 0.12);
+  box-shadow: 0 24px 68px rgba(242, 193, 78, 0.18), 0 0 0 1px rgba(242, 193, 78, 0.18);
 }
 
 .pkg-badge {
@@ -1586,7 +1588,7 @@ button, input, select, textarea {
 }
 
 .local-seo-band {
-  background: linear-gradient(180deg, #10141C 0%, #0A0C10 100%);
+  background: linear-gradient(180deg, #07090D 0%, #030406 100%);
   border-top: 1px solid var(--border);
   padding: 36px 0;
 }
@@ -1921,7 +1923,8 @@ button, input, select, textarea {
   }
   .hero-bg {
     background-image:
-      linear-gradient(180deg, rgba(10, 12, 16, 0.90) 0%, rgba(10, 12, 16, 0.80) 55%, rgba(10, 12, 16, 0.94) 100%),
+      radial-gradient(circle at 20% 15%, rgba(242, 193, 78, 0.22), transparent 46%),
+      linear-gradient(180deg, rgba(3, 4, 6, 0.92) 0%, rgba(3, 4, 6, 0.82) 55%, rgba(3, 4, 6, 0.98) 100%),
       url('assets/images/hero-showcase.jpg');
     background-position: center;
   }
@@ -2000,8 +2003,8 @@ button, input, select, textarea {
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     padding: 10px 14px;
-    background: rgba(10, 12, 16, 0.94);
-    backdrop-filter: blur(14px);
+    background: rgba(3, 4, 6, 0.96);
+    backdrop-filter: blur(16px);
     border-top: 1px solid var(--border-gold);
   }
   .mobile-bottom-bar .btn {

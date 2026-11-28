@@ -28,10 +28,10 @@ window.PACKAGES = [
   {
     id: "vitrin",
     name: "Başlangıç Vitrin",
-    badge: "Hızlı Başlangıç",
+    badge: "Lansman Fırsatı",
     featured: false,
-    price: 5900,
-    oldPrice: 8500,
+    price: 3900,
+    oldPrice: 5900,
     delivery: "2 – 3 İş Günü",
     summary: "Instagram'dan ve Google'dan gelen müşteriyi güvenle karşılayan, 95+ mobil hızlı ve modern tek sayfa işletme sitesi.",
     idealFor: "Kuaför, kafe, diyetisyen, avukat, emlak danışmanı, yerel esnaf",
@@ -49,8 +49,8 @@ window.PACKAGES = [
     name: "Pro İşletme & Sipariş",
     badge: "En Çok Tercih Edilen",
     featured: true,
-    price: 11900,
-    oldPrice: 16500,
+    price: 7900,
+    oldPrice: 11900,
     delivery: "4 – 5 İş Günü",
     summary: "Ürünlerini veya hizmetlerini fiyatlarıyla sergileyip doğrudan siteden, WhatsApp'tan veya kart linkiyle komisyonsuz sipariş/randevu almak isteyenler için.",
     idealFor: "Çiçekçi, restoran & QR menü, butik, oto servis, güzellik merkezi",
@@ -68,8 +68,8 @@ window.PACKAGES = [
     name: "Kurumsal & Çok Dilli VIP",
     badge: "Turizm, Klinik & Kurumsal",
     featured: false,
-    price: 21900,
-    oldPrice: 29500,
+    price: 14900,
+    oldPrice: 21900,
     delivery: "7 – 10 İş Günü",
     summary: "Yerli ve yabancı misafirlere, sağlık turizmine veya yüksek prestijli markalara hitap eden çok dilli, tam donanımlı dijital merkez.",
     idealFor: "Butik otel, villa kiralama, diş & estetik klinik, rent-a-car, kurumsal firmalar",
@@ -151,28 +151,28 @@ window.WIZARD_ADDONS = [
     id: "multilang",
     name: "Çoklu Dil Desteği (TR / EN / RU / DE)",
     desc: "Antalya turizmi ve yabancı müşteriler için eksiksiz dil seçici",
-    price: 3500,
+    price: 2500,
     monthly: false
   },
   {
     id: "qrmenu",
     name: "QR Menü veya Saatli Online Randevu Modülü",
     desc: "Yıllık kirası olmayan hızlı dijital menü veya randevu formu",
-    price: 2000,
+    price: 1500,
     monthly: false
   },
   {
     id: "visuals",
     name: "8 Adet Özel Stüdyo Görsel Prodüksiyon",
     desc: "Profesyonel fotoğrafınız yoksa markanıza özel lüks görseller",
-    price: 2000,
+    price: 1500,
     monthly: false
   },
   {
     id: "seo",
     name: "Google Haritalar & Yerel SEO Kurulumu",
     desc: "Google İşletme Profili + Search Console + yerel arama optimizasyonu",
-    price: 1500,
+    price: 1000,
     monthly: false
   },
   {
@@ -186,7 +186,7 @@ window.WIZARD_ADDONS = [
     id: "care",
     name: "Opsiyonel Aylık Bakım, Fiyat & Kampanya Güncelleme",
     desc: "Zorunlu değil — her ay dilediğiniz menü/fiyat/fotoğraf değişikliğini biz yapalım",
-    price: 950,
+    price: 750,
     monthly: true
   }
 ];
