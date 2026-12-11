@@ -20,6 +20,7 @@ import {
   type PortfolioProject,
 } from "@/data/agency";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { FullPage3DBackground } from "@/components/FullPage3DBackground";
 import {
   ArchitecturalCursor,
   ArchitecturalMarquee,
@@ -30,7 +31,8 @@ import {
   HeroMonolith3D,
   type SculptureMaterialMode,
 } from "@/components/HeroMonolith3D";
-import { KineticScrollStory } from "@/components/KineticScrollStory";
+import { LiveTransformationLab } from "@/components/LiveTransformationLab";
+import { LiveBrandPreviewStudio } from "@/components/LiveBrandPreviewStudio";
 import { MagneticPortfolioShowcase } from "@/components/MagneticPortfolioShowcase";
 import { SectorMatrixSection } from "@/components/SectorMatrixSection";
 import { PricingAndQuoteBuilder } from "@/components/PricingAndQuoteBuilder";
@@ -38,7 +40,7 @@ import { ReelsAndFaqSection } from "@/components/ReelsAndFaqSection";
 import { CookieConsentBar, KvkkModal } from "@/components/KvkkConsentAndModal";
 
 const NAV_ITEMS = [
-  { href: "#vizyon", label: "Nasıl Çalışıyoruz" },
+  { href: "#vizyon", label: "Canlı Fark" },
   { href: "#calismalar", label: "Projeler" },
   { href: "#sektorler", label: "Sektörler" },
   { href: "#paketler", label: "Paketler" },
@@ -49,7 +51,7 @@ const NAV_ITEMS = [
 const MATERIAL_MODES: Array<{ id: SculptureMaterialMode; label: string }> = [
   { id: "chrome", label: "Obsidyen Krom" },
   { id: "amber", label: "Sıvı Altın" },
-  { id: "wireframe", label: "Tel Kafes" },
+  { id: "wireframe", label: "Hologram Kafes" },
 ];
 
 export function EkizDigitalExperience() {
@@ -60,6 +62,7 @@ export function EkizDigitalExperience() {
   const [selectedPkgId, setSelectedPkgId] = useState<"vitrin" | "pro" | "vip">("pro");
   const [selectedSectorId, setSelectedSectorId] = useState<string>("turizm");
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+  const [businessName, setBusinessName] = useState<string>("");
 
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
@@ -86,8 +89,21 @@ export function EkizDigitalExperience() {
     scrollToQuote();
   };
 
+  const handleApplyLiveBrand = (
+    brand: string,
+    sectorId: string,
+    pkgId: "vitrin" | "pro" | "vip"
+  ) => {
+    setBusinessName(brand);
+    setSelectedSectorId(sectorId);
+    setSelectedPkgId(pkgId);
+    scrollToQuote();
+  };
+
   return (
     <SmoothScrollProvider>
+      {/* Full-page 60fps 3D WebGL Spatial Universe (Desktop + Mobile) */}
+      <FullPage3DBackground />
       <StudioCurtainIntro />
       <ArchitecturalCursor />
 
@@ -99,7 +115,7 @@ export function EkizDigitalExperience() {
       />
 
       {/* Architectural Glass Header */}
-      <header className="sticky top-0 z-[1000] border-b border-white/10 bg-[#050608]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-[1000] border-b border-white/10 bg-[#050608]/88 backdrop-blur-md">
         <div className="mx-auto flex h-[74px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-8">
           <a href="#" className="flex min-w-0 items-center gap-3">
             <Image
@@ -113,7 +129,7 @@ export function EkizDigitalExperience() {
               <div className="font-display truncate text-base font-bold tracking-tight text-white">
                 {AGENCY_CONFIG.brandName}
               </div>
-              <div className="truncate text-[11px] text-[#a2aab8]">Antalya Web Stüdyosu</div>
+              <div className="truncate text-[11px] text-[#a2aab8]">Antalya 3D Web Stüdyosu</div>
             </div>
           </a>
 
@@ -185,20 +201,19 @@ export function EkizDigitalExperience() {
         </AnimatePresence>
       </header>
 
-      <main className="pb-20 md:pb-0">
-        {/* ACT 1: FUTURISTIC 60FPS 3D WEBGL ARCHITECTURAL HERO */}
-        <section className="relative overflow-hidden bg-[#050608] pt-10 pb-16 lg:min-h-[calc(100vh-74px)] lg:py-16">
+      <main className="relative z-10 pb-20 md:pb-0">
+        {/* ACT 1: FUTURISTIC 60FPS 3D WEBGL HERO */}
+        <section className="relative overflow-hidden pt-10 pb-16 lg:min-h-[calc(100vh-74px)] lg:py-16">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(640px circle at 76% 40%, rgba(232,168,73,0.13), transparent 65%), radial-gradient(500px circle at 18% 72%, rgba(148,163,184,0.07), transparent 70%)",
+                "radial-gradient(640px circle at 76% 40%, rgba(232,168,73,0.14), transparent 65%), radial-gradient(500px circle at 18% 72%, rgba(148,163,184,0.08), transparent 70%)",
             }}
           />
 
           <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
-            {/* LEFT: Masked Kinetic Hero Typography & Real Specs */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -206,7 +221,7 @@ export function EkizDigitalExperience() {
               className="lg:col-span-6"
             >
               <p className="text-sm font-medium text-[#e8a849]">
-                Antalya &amp; Tüm Türkiye · Dijital Mimari Stüdyosu
+                Antalya &amp; Tüm Türkiye · Yeni Nesil 3D Web Stüdyosu
               </p>
 
               <h1 className="font-display mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-[#f4f5f7] sm:text-5xl lg:text-6xl">
@@ -214,7 +229,7 @@ export function EkizDigitalExperience() {
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#a2aab8] sm:text-lg">
-                İşletmenize özel 3D etkileşimli, 60fps sinematik animasyonlu ve aylık 0 ₺ sunucu kiralı internet siteleri. Görmeden ödeme yok — önce 24 saatte ücretsiz taslağınızı görün.
+                İşletmenize özel 3D etkileşimli, 60fps akıcı animasyonlu ve aylık 0 ₺ sunucu kiralı internet siteleri. Görmeden ödeme yok — önce 24 saatte ücretsiz taslağınızı görün.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -256,22 +271,22 @@ export function EkizDigitalExperience() {
               </div>
             </motion.div>
 
-            {/* RIGHT: Auto-Pausing 60fps Three.js Architectural Polyhedron + Material Switcher */}
+            {/* Interactive 3D Polyhedron Showcase */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.85, delay: 0.08, ease: CINEMA_EASE }}
               className="lg:col-span-6"
             >
-              <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#0a0c11] shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
+              <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#0a0c11]/85 shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
                 <div className="h-[340px] w-full sm:h-[440px] lg:h-[500px]">
                   <HeroMonolith3D mode={sculptureMode} />
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0d1017] px-4 py-3.5 sm:px-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0d1017]/95 px-4 py-3.5 sm:px-5">
                   <span className="inline-flex items-center gap-2 text-xs font-medium text-[#a2aab8]">
                     <Box className="h-4 w-4 text-[#e8a849]" aria-hidden="true" />
-                    <span>Canlı 3D WebGL Sahnesi · Fareyle Keşfedin</span>
+                    <span>Canlı 3D WebGL · Dokun &amp; Değiştir</span>
                   </span>
 
                   <div className="flex items-center gap-1.5" role="group" aria-label="3D Materyal Seçici">
@@ -302,16 +317,19 @@ export function EkizDigitalExperience() {
         {/* INFINITE KINETIC ARCHITECTURAL RIBBON */}
         <ArchitecturalMarquee />
 
-        {/* ACT 2: CONTINUOUS FLOWING ARCHITECTURAL CINEMA (ZERO PIN FREEZE!) */}
-        <KineticScrollStory onRequestDraft={scrollToQuote} />
+        {/* ACT 2: INTERACTIVE BEFORE/AFTER LIVE 3D TRANSFORMATION LAB */}
+        <LiveTransformationLab onRequestDraft={scrollToQuote} />
 
-        {/* ACT 3: ASYMMETRIC ARCHITECTURAL PORTFOLIO EXHIBITION */}
+        {/* ACT 3: VIP INNOVATION — LIVE 3D BRAND PREVIEW STUDIO */}
+        <LiveBrandPreviewStudio onApplyBrand={handleApplyLiveBrand} />
+
+        {/* ACT 4: ASYMMETRIC ARCHITECTURAL PORTFOLIO EXHIBITION */}
         <MagneticPortfolioShowcase onSelectPreset={handleSelectPortfolioPreset} />
 
-        {/* ACT 4: INTERACTIVE 6-SECTOR ARCHITECTURE MATRIX */}
+        {/* ACT 5: INTERACTIVE 6-SECTOR ARCHITECTURE MATRIX */}
         <SectorMatrixSection onSelectSector={handleSelectSector} />
 
-        {/* ACT 5: TRANSPARENT 2026 PACKAGES & LIVE QUOTE BUILDER */}
+        {/* ACT 6: TRANSPARENT 2026 PACKAGES & LIVE QUOTE BUILDER */}
         <PricingAndQuoteBuilder
           selectedPkgId={selectedPkgId}
           setSelectedPkgId={setSelectedPkgId}
@@ -319,15 +337,17 @@ export function EkizDigitalExperience() {
           setSelectedSectorId={setSelectedSectorId}
           selectedAddons={selectedAddons}
           setSelectedAddons={setSelectedAddons}
+          businessName={businessName}
+          setBusinessName={setBusinessName}
           onOpenKvkk={() => setKvkkOpen(true)}
         />
 
-        {/* ACT 6: 35-SECOND REELS STUDIO & FAQ */}
+        {/* ACT 7: 35-SECOND REELS STUDIO & FAQ */}
         <ReelsAndFaqSection />
       </main>
 
       {/* Architectural Footer */}
-      <footer className="border-t border-white/10 bg-[#050608] py-14">
+      <footer className="relative z-10 border-t border-white/10 bg-[#050608]/95 py-14">
         <div className="mx-auto grid max-w-[1320px] gap-10 px-5 sm:px-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
@@ -346,7 +366,7 @@ export function EkizDigitalExperience() {
               </div>
             </div>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a2aab8]">
-              Antalya ve tüm Türkiye&apos;deki işletmeler için 60fps akıcı, 3D etkileşimli, aylık sunucu kirası olmayan mimari web siteleri ve dijital satış sistemleri.
+              Antalya ve tüm Türkiye&apos;deki işletmeler için 60fps akıcı, 3D etkileşimli, aylık sunucu kirası olmayan modern web siteleri ve dijital satış sistemleri.
             </p>
           </div>
 

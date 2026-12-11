@@ -17,6 +17,8 @@ export function PricingAndQuoteBuilder({
   setSelectedSectorId,
   selectedAddons,
   setSelectedAddons,
+  businessName,
+  setBusinessName,
   onOpenKvkk,
 }: {
   selectedPkgId: "vitrin" | "pro" | "vip";
@@ -25,9 +27,10 @@ export function PricingAndQuoteBuilder({
   setSelectedSectorId: (id: string) => void;
   selectedAddons: string[];
   setSelectedAddons: React.Dispatch<React.SetStateAction<string[]>>;
+  businessName: string;
+  setBusinessName: (name: string) => void;
   onOpenKvkk: () => void;
 }) {
-  const [businessName, setBusinessName] = useState("");
   const [phone, setPhone] = useState("");
   const [note, setNote] = useState("");
   const [kvkkAccepted, setKvkkAccepted] = useState(false);
