@@ -65,7 +65,7 @@ const jsonLd = {
       url: AGENCY_CONFIG.siteUrl,
       telephone: AGENCY_CONFIG.phoneHref,
       email: AGENCY_CONFIG.email,
-      priceRange: "3900 ₺ - 14900 ₺",
+      priceRange: "7500 ₺ - 29900 ₺",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Antalya",

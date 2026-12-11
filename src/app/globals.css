@@ -105,12 +105,25 @@
   transform: scale(0.97);
 }
 
-/* Architectural hairline grid backdrop */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(244, 245, 247, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(244, 245, 247, 0.04) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* GPU-accelerated infinite architectural marquee */
+@keyframes marquee-slide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-slide 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
 }
 
 /* Reduced motion accessibility fallback (Hallmark Floor #7) */

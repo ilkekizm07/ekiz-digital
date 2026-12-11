@@ -21,6 +21,12 @@ import {
 } from "@/data/agency";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import {
+  ArchitecturalCursor,
+  ArchitecturalMarquee,
+  CINEMA_EASE,
+  StudioCurtainIntro,
+} from "@/components/CinemaPrimitives";
+import {
   HeroMonolith3D,
   type SculptureMaterialMode,
 } from "@/components/HeroMonolith3D";
@@ -51,7 +57,6 @@ export function EkizDigitalExperience() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [kvkkOpen, setKvkkOpen] = useState(false);
 
-  // Shared quote builder state so Portfolio & Sector sections pre-fill it seamlessly
   const [selectedPkgId, setSelectedPkgId] = useState<"vitrin" | "pro" | "vip">("pro");
   const [selectedSectorId, setSelectedSectorId] = useState<string>("turizm");
   const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
@@ -83,6 +88,9 @@ export function EkizDigitalExperience() {
 
   return (
     <SmoothScrollProvider>
+      <StudioCurtainIntro />
+      <ArchitecturalCursor />
+
       {/* Top hairline kinetic scroll progress */}
       <motion.div
         style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
@@ -91,7 +99,7 @@ export function EkizDigitalExperience() {
       />
 
       {/* Architectural Glass Header */}
-      <header className="sticky top-0 z-[1000] border-b border-white/10 bg-[#050608]/85 backdrop-blur-md">
+      <header className="sticky top-0 z-[1000] border-b border-white/10 bg-[#050608]/90 backdrop-blur-md">
         <div className="mx-auto flex h-[74px] max-w-[1320px] items-center justify-between gap-3 px-4 sm:px-8">
           <a href="#" className="flex min-w-0 items-center gap-3">
             <Image
@@ -178,30 +186,35 @@ export function EkizDigitalExperience() {
       </header>
 
       <main className="pb-20 md:pb-0">
-        {/* ACT 1: FUTURISTIC 3D WEBGL ARCHITECTURAL HERO */}
-        <section className="bg-architectural-grid relative overflow-hidden pt-10 pb-16 lg:min-h-[calc(100vh-74px)] lg:py-16">
+        {/* ACT 1: FUTURISTIC 60FPS 3D WEBGL ARCHITECTURAL HERO */}
+        <section className="relative overflow-hidden bg-[#050608] pt-10 pb-16 lg:min-h-[calc(100vh-74px)] lg:py-16">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                "radial-gradient(680px circle at 74% 38%, rgba(232,168,73,0.14), transparent 65%), radial-gradient(520px circle at 18% 72%, rgba(148,163,184,0.08), transparent 70%)",
+                "radial-gradient(640px circle at 76% 40%, rgba(232,168,73,0.13), transparent 65%), radial-gradient(500px circle at 18% 72%, rgba(148,163,184,0.07), transparent 70%)",
             }}
           />
 
           <div className="relative mx-auto grid max-w-[1320px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
-            {/* LEFT: Crisp Above-the-Fold Hero Copy & Real Specs */}
-            <div className="lg:col-span-6">
+            {/* LEFT: Masked Kinetic Hero Typography & Real Specs */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.72, ease: CINEMA_EASE }}
+              className="lg:col-span-6"
+            >
               <p className="text-sm font-medium text-[#e8a849]">
-                Antalya &amp; Tüm Türkiye · Yeni Nesil Web Stüdyosu
+                Antalya &amp; Tüm Türkiye · Dijital Mimari Stüdyosu
               </p>
 
-              <h1 className="font-display mt-4 text-4xl font-bold leading-[1.06] tracking-tight text-[#f4f5f7] sm:text-5xl lg:text-6xl">
+              <h1 className="font-display mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-[#f4f5f7] sm:text-5xl lg:text-6xl">
                 Geleceğin Web Deneyimini Bugün Tasarlıyoruz.
               </h1>
 
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#a2aab8] sm:text-lg">
-                İşletmenize özel 3D etkileşimli, 95+ mobil hızlı ve aylık 0 ₺ sunucu kiralı internet siteleri. Görmeden ödeme yok — önce 24 saatte ücretsiz taslağınızı görün.
+                İşletmenize özel 3D etkileşimli, 60fps sinematik animasyonlu ve aylık 0 ₺ sunucu kiralı internet siteleri. Görmeden ödeme yok — önce 24 saatte ücretsiz taslağınızı görün.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -221,7 +234,6 @@ export function EkizDigitalExperience() {
                 </a>
               </div>
 
-              {/* 3 Real Hard Facts */}
               <div className="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
                 <div>
                   <div className="font-numeral text-xl font-bold text-white sm:text-2xl">
@@ -239,20 +251,24 @@ export function EkizDigitalExperience() {
                   <div className="font-numeral text-xl font-bold text-white sm:text-2xl">
                     95+ Hız
                   </div>
-                  <div className="mt-1 text-xs text-[#a2aab8]">Mobil &amp; SEO</div>
+                  <div className="mt-1 text-xs text-[#a2aab8]">60fps &amp; SEO</div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
-            {/* RIGHT: Real-Time Interactive Three.js WebGL Stage + Live Material Switcher */}
-            <div className="lg:col-span-6">
-              <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#0a0c11]/90 shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
+            {/* RIGHT: Auto-Pausing 60fps Three.js Architectural Polyhedron + Material Switcher */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.85, delay: 0.08, ease: CINEMA_EASE }}
+              className="lg:col-span-6"
+            >
+              <div className="relative overflow-hidden rounded-3xl border border-white/12 bg-[#0a0c11] shadow-[0_32px_90px_rgba(0,0,0,0.65)]">
                 <div className="h-[340px] w-full sm:h-[440px] lg:h-[500px]">
                   <HeroMonolith3D mode={sculptureMode} />
                 </div>
 
-                {/* Live 3D Material Switcher Bar (inspired by Video 3 Three.js switcher) */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0d1017]/95 px-4 py-3.5 sm:px-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#0d1017] px-4 py-3.5 sm:px-5">
                   <span className="inline-flex items-center gap-2 text-xs font-medium text-[#a2aab8]">
                     <Box className="h-4 w-4 text-[#e8a849]" aria-hidden="true" />
                     <span>Canlı 3D WebGL Sahnesi · Fareyle Keşfedin</span>
@@ -279,14 +295,17 @@ export function EkizDigitalExperience() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
-        {/* ACT 2: PINNED GSAP SCROLLTRIGGER KINETIC STORY */}
+        {/* INFINITE KINETIC ARCHITECTURAL RIBBON */}
+        <ArchitecturalMarquee />
+
+        {/* ACT 2: CONTINUOUS FLOWING ARCHITECTURAL CINEMA (ZERO PIN FREEZE!) */}
         <KineticScrollStory onRequestDraft={scrollToQuote} />
 
-        {/* ACT 3: SPRING-PHYSICS 3D TILT PORTFOLIO SHOWCASE */}
+        {/* ACT 3: ASYMMETRIC ARCHITECTURAL PORTFOLIO EXHIBITION */}
         <MagneticPortfolioShowcase onSelectPreset={handleSelectPortfolioPreset} />
 
         {/* ACT 4: INTERACTIVE 6-SECTOR ARCHITECTURE MATRIX */}
@@ -327,7 +346,7 @@ export function EkizDigitalExperience() {
               </div>
             </div>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#a2aab8]">
-              Antalya ve tüm Türkiye&apos;deki işletmeler için yüksek hızlı, 3D etkileşimli, aylık sunucu kirası olmayan modern web siteleri ve dijital satış sistemleri.
+              Antalya ve tüm Türkiye&apos;deki işletmeler için 60fps akıcı, 3D etkileşimli, aylık sunucu kirası olmayan mimari web siteleri ve dijital satış sistemleri.
             </p>
           </div>
 
