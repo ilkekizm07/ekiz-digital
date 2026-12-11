@@ -1,0 +1,126 @@
+/* hallmark: v2.0.0 | theme: obsidian-titanium (custom) | genre: atmospheric */
+/* critique: Architectural dark obsidian + liquid titanium + molten amber; zero AI purple-blue slop */
+@import "tailwindcss";
+
+:root {
+  --bg-void: #050608;
+  --bg-surface: #0b0d12;
+  --bg-elevated: #131720;
+  --bg-glass: rgba(11, 13, 18, 0.78);
+  --ink-primary: #f4f5f7;
+  --ink-secondary: #a2aab8;
+  --ink-muted: #727b8c;
+  --accent-amber: #e8a849;
+  --accent-amber-bright: #f5cc84;
+  --accent-emerald: #22c55e;
+  --border-subtle: rgba(244, 245, 247, 0.1);
+  --border-strong: rgba(244, 245, 247, 0.22);
+  --border-amber: rgba(232, 168, 73, 0.42);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--font-plus-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    overflow-x: clip;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-amber);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-numeral {
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.font-telemetry {
+  font-family: var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Emil Kowalski tactile button press physics */
+.btn-amber {
+  background-color: var(--accent-amber);
+  color: var(--bg-void);
+  font-weight: 700;
+  border-radius: 12px;
+  transition: transform 140ms var(--ease-out), background-color 180ms ease, box-shadow 220ms var(--ease-out);
+}
+
+.btn-amber:hover {
+  background-color: var(--accent-amber-bright);
+  box-shadow: 0 12px 36px rgba(232, 168, 73, 0.28);
+}
+
+.btn-amber:active {
+  transform: scale(0.97);
+}
+
+.btn-titanium {
+  background-color: var(--bg-elevated);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  font-weight: 600;
+  border-radius: 12px;
+  transition: transform 140ms var(--ease-out), border-color 180ms ease, background-color 180ms ease;
+}
+
+.btn-titanium:hover {
+  border-color: var(--accent-amber);
+  background-color: rgba(232, 168, 73, 0.08);
+}
+
+.btn-titanium:active {
+  transform: scale(0.97);
+}
+
+/* Architectural hairline grid backdrop */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(244, 245, 247, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 245, 247, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Reduced motion accessibility fallback (Hallmark Floor #7) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A202D"/>
+      <stop offset="100%" stop-color="#0A0C10"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="36" y1="28" x2="220" y2="228" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAE2AE"/>
+      <stop offset="50%" stop-color="#E2B86B"/>
+      <stop offset="100%" stop-color="#B08135"/>
+    </linearGradient>
+    <linearGradient id="goldBright" x1="60" y1="50" x2="200" y2="206" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF0CA"/>
+      <stop offset="100%" stop-color="#D4A24E"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Luxury Squircle -->
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="6"/>
+  <!-- Inner Precision Ring -->
+  <rect x="22" y="22" width="212" height="212" rx="46" fill="none" stroke="url(#goldGrad)" stroke-opacity="0.32" stroke-width="2"/>
+  <!-- Geometric Interlocking E -->
+  <path d="M56 72 H120 V90 H76 V119 H114 V137 H76 V166 H120 V184 H56 V72 Z" fill="url(#goldBright)"/>
+  <!-- Geometric Interlocking D -->
+  <path d="M132 72 H164 C194 72 212 94 212 128 C212 162 194 184 164 184 H132 V72 Z M152 90 V166 H163 C181 166 191 151 191 128 C191 105 181 90 163 90 H152 Z" fill="url(#goldGrad)"/>
+  <!-- Digital Diamond Spark Accent -->
+  <path d="M196 42 L201 54 L213 59 L201 64 L196 76 L191 64 L179 59 L191 54 Z" fill="#FAE2AE"/>
+</svg>
